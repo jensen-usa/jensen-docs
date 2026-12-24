@@ -2,27 +2,39 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zPO9CDtjb5OjqvMjmzojOQqhycAXdg5Q3Xx0L44l3BQ=' 'wasm-unsafe-eval'; style-src 'sha256-TrboboywAKDA2UcRoY2Qi77KB0Tf6ihdIjAkeJ7v7qw='; worker-src blob:; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-zPO9CDtjb5OjqvMjmzojOQqhycAXdg5Q3Xx0L44l3BQ=' 'wasm-unsafe-eval'; style-src 'sha256-xNGeeqUAhmXpJkh4WDa0cHBcPUoDF1L3RKzZ2F8UyWs='; worker-src blob:; img-src data: blob:; font-src data:; base-uri 'none'; form-action 'none'" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="referrer" content="no-referrer" />
     <meta name="robots" content="noindex" />
     <title>JENSEN Docs</title>
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23009be1'/%3E%3Cpath d='M19 7v12a5 5 0 0 1-10 0' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E" />
     <style>:root {
+  color-scheme: light dark;
   --brand: #009be1;
-  --deep: #0069a6;
-  --deeper: #00547f;
-  --ink: #1f2933;
-  --muted: #5b6773;
-  --line: #d9e1e8;
-  --wash: #f5f8fb;
-  --desk: #e6ecf1;
-  --tint: #e6f4fc;
+  --fill: #0069a6;
+  --fill-hover: light-dark(#00547f, #0b7dbf);
+  --accent: light-dark(#0069a6, #6cc5f3);
+  --ink: light-dark(#1f2933, #e3e9ee);
+  --muted: light-dark(#5b6773, #9dabb8);
+  --placeholder: light-dark(#7b8793, #8593a0);
+  --surface: light-dark(#fff, #161c22);
+  --raised: light-dark(#fff, #34414d);
+  --wash: light-dark(#f5f8fb, #1c242c);
+  --desk: light-dark(#e6ecf1, #0e1216);
+  --tint: light-dark(#e6f4fc, #173448);
+  --track: light-dark(#e9eff4, #232d36);
+  --line: light-dark(#d9e1e8, #2c3741);
+  --edge: light-dark(#b9c7d3, #465564);
+  --dashes: light-dark(#a8c6da, #3f6681);
+  --switch-off: light-dark(#a9b7c3, #536270);
+  --notice: light-dark(#fff8e8, #2e2714);
+  --notice-line: light-dark(#ecd9a6, #5e4f22);
+  --shadow: light-dark(rgb(31 41 51 / 0.16), rgb(0 0 0 / 0.5));
   --radius: 8px;
   font: 15px/1.5 "Merriweather Sans", system-ui, sans-serif;
   color: var(--ink);
-  background: #fff;
-  accent-color: var(--deep);
+  background: var(--surface);
+  accent-color: var(--fill);
 }
 
 *,
@@ -74,9 +86,9 @@ fieldset {
 
 button {
   font: inherit;
-  color: var(--deep);
-  background: #fff;
-  border: 1px solid #b9c7d3;
+  color: var(--accent);
+  background: var(--surface);
+  border: 1px solid var(--edge);
   border-radius: var(--radius);
   padding: 9px 16px;
   display: inline-flex;
@@ -90,7 +102,7 @@ button {
 
 button:hover {
   background: var(--tint);
-  border-color: var(--deep);
+  border-color: var(--accent);
 }
 
 button:disabled {
@@ -116,13 +128,13 @@ button svg,
 button.primary {
   color: #fff;
   font-weight: 700;
-  background: var(--deep);
-  border-color: var(--deep);
+  background: var(--fill);
+  border-color: var(--fill);
 }
 
 button.primary:hover {
-  background: var(--deeper);
-  border-color: var(--deeper);
+  background: var(--fill-hover);
+  border-color: var(--fill-hover);
 }
 
 button.small {
@@ -138,7 +150,7 @@ button.small svg {
 
 button[aria-pressed="true"] {
   background: var(--tint);
-  border-color: var(--deep);
+  border-color: var(--accent);
 }
 
 button.link {
@@ -153,7 +165,7 @@ button.link {
 .segmented {
   display: flex;
   padding: 3px;
-  background: #e9eff4;
+  background: var(--track);
   border-radius: var(--radius);
 }
 
@@ -178,10 +190,10 @@ button.link {
 }
 
 .segmented label:has(:checked) {
-  background: #fff;
-  color: var(--deep);
+  background: var(--raised);
+  color: var(--accent);
   font-weight: 700;
-  box-shadow: 0 1px 2px rgb(31 41 51 / 0.18);
+  box-shadow: 0 1px 2px var(--shadow);
 }
 
 .segmented label:has(:focus-visible) {
@@ -214,7 +226,7 @@ label.switch {
   height: 22px;
   margin: 0;
   border-radius: 11px;
-  background: #a9b7c3;
+  background: var(--switch-off);
   cursor: pointer;
   transition: background-color 0.15s;
 }
@@ -231,7 +243,7 @@ label.switch {
 }
 
 .switch input:checked {
-  background: var(--deep);
+  background: var(--fill);
 }
 
 .switch input:checked::before {
@@ -256,13 +268,14 @@ label.switch {
   font: inherit;
   font-size: 14.5px;
   color: var(--ink);
-  border: 1px solid #b9c7d3;
+  background: var(--surface);
+  border: 1px solid var(--edge);
   border-radius: 6px;
 }
 
 .field input::placeholder,
 textarea::placeholder {
-  color: #7b8793;
+  color: var(--placeholder);
 }
 
 /* Header */
@@ -321,7 +334,7 @@ header {
   font-size: clamp(30px, 5vw, 46px);
   line-height: 1.15;
   letter-spacing: -0.015em;
-  color: var(--deep);
+  color: var(--accent);
 }
 
 .intro p {
@@ -335,7 +348,7 @@ header {
   padding: 44px 28px 34px;
   text-align: center;
   background: var(--wash);
-  border: 2px dashed #a8c6da;
+  border: 2px dashed var(--dashes);
   border-radius: 14px;
 }
 
@@ -352,7 +365,7 @@ header {
 .start-status:not(:empty) {
   margin-bottom: 20px;
   font-weight: 700;
-  color: var(--deep);
+  color: var(--accent);
 }
 
 .actions {
@@ -367,7 +380,7 @@ kbd {
   padding: 1px 6px;
   font: inherit;
   font-size: 13px;
-  background: #fff;
+  background: var(--surface);
   border: 1px solid var(--line);
   border-radius: 4px;
 }
@@ -496,7 +509,7 @@ aside h2:not(.section-head h2) {
 }
 
 #documents .tool:hover {
-  color: var(--deep);
+  color: var(--accent);
 }
 
 .editor {
@@ -513,6 +526,7 @@ textarea {
   outline: 0;
   font: 13.5px/1.65 "JetBrains Mono NL", ui-monospace, monospace;
   color: var(--ink);
+  background: var(--surface);
   tab-size: 2;
 }
 
@@ -553,8 +567,8 @@ textarea:focus-visible {
   margin-bottom: 10px;
   padding: 9px 9px 9px 14px;
   font-size: 13.5px;
-  background: #fff8e8;
-  border: 1px solid #ecd9a6;
+  background: var(--notice);
+  border: 1px solid var(--notice-line);
   border-radius: var(--radius);
 }
 
@@ -573,7 +587,7 @@ textarea:focus-visible {
 
 .sheet {
   background: #fff;
-  box-shadow: 0 1px 3px rgb(31 41 51 / 0.16), 0 6px 20px rgb(31 41 51 / 0.08);
+  box-shadow: 0 1px 3px var(--shadow), 0 6px 20px rgb(31 41 51 / 0.08);
 }
 
 .sheet canvas {
@@ -591,8 +605,8 @@ textarea:focus-visible {
   place-items: center;
   font-size: 26px;
   font-weight: 700;
-  color: var(--deep);
-  background: rgb(230 244 252 / 0.92);
+  color: var(--accent);
+  background: color-mix(in srgb, var(--tint) 92%, transparent);
   outline: 3px dashed var(--brand);
   outline-offset: -16px;
   opacity: 0;
@@ -614,7 +628,7 @@ body.dropping .drop-veil {
     top: 0;
     z-index: 1;
     padding: 10px 16px;
-    background: #fff;
+    background: var(--surface);
   }
 
   .brand span,
